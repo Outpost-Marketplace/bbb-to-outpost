@@ -72,7 +72,7 @@ Each listing is matched by keywords in its BuiltByBit category, like "plugin" â†
 }
 ```
 
-You can find every category slug at `https://useoutpost.co.uk/api/v1/categories`.
+You can find every category slug at `https://api.useoutpost.co.uk/v1/categories`.
 
 ## After
 
@@ -94,6 +94,6 @@ npm test
 npm run typecheck
 ```
 
-Outpost's import endpoints are in its public API docs: `PUT /api/v1/creator/import/profile` and `PUT /api/v1/creator/import/resources/builtbybit/{id}`.
+Outpost's import endpoints are in its public API docs: `PUT /v1/creator/import/profile` and `PUT /v1/creator/import/resources/builtbybit/{id}` on `api.useoutpost.co.uk`.
 
 MIT licence.

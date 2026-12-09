@@ -45,7 +45,7 @@ const program = new Command()
 
         // Check the Outpost key before reading anything, even on a dry run.
         const outpost = new OutpostClient({
-            apiUrl: process.env.OUTPOST_API_URL ?? 'https://useoutpost.co.uk/api/v1',
+            apiUrl: process.env.OUTPOST_API_URL ?? 'https://api.useoutpost.co.uk/v1',
             token: need('OUTPOST_TOKEN', 'an Outpost API key with the “Import your listings from BuiltByBit” permission (Outpost → Settings → Developer).'),
         });
         const me = await outpost.me();
