@@ -59,9 +59,15 @@ const program = new Command()
         }
         console.log(`Importing into @${me.username} on Outpost${o.dryRun ? ' (dry run: nothing is changed)' : ''}.`);
 
-        const categories = await outpost.categories();
-        const knownCategories = new Set(categories.filter((c) => c.parent).map((c) => c.slug));
-        if (o.defaultCategory && !knownCategories.has(o.defaultCategory)) {
+        // Only a check: if Outpost won't list its categories, carry on and let the import say no.
+        let knownCategories = new Set<string>();
+        try {
+            const categories = await outpost.categories();
+            knownCategories = new Set(categories.filter((c) => c.parent).map((c) => c.slug));
+        } catch (e) {
+            console.warn();
+        }
+        if (o.defaultCategory && knownCategories.size > 0 && !knownCategories.has(o.defaultCategory)) {
             console.error(`--default-category "${o.defaultCategory}" isn’t an Outpost subcategory. Some that are: ${[...knownCategories].slice(0, 8).join(', ')}…`);
             process.exit(2);
         }
