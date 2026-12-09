@@ -22,7 +22,7 @@ export class HttpError extends Error {
     }
 }
 
-const USER_AGENT = 'bbb-to-outpost/1.0 (+https://github.com/C-h-a-r/bbb-to-outpost)';
+const USER_AGENT = 'bbb-to-outpost/1.0 (+https://github.com/Outpost-Marketplace/bbb-to-outpost)';
 
 let last = 0;
 

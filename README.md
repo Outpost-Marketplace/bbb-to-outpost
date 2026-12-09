@@ -29,7 +29,7 @@ Move your listings from [BuiltByBit](https://builtbybit.com) to [Outpost](https:
 ## Run it
 
 ```sh
-git clone https://github.com/C-h-a-r/bbb-to-outpost.git
+git clone https://github.com/Outpost-Marketplace/bbb-to-outpost.git
 cd bbb-to-outpost
 npm install
 cp .env.example .env
