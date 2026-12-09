@@ -65,7 +65,7 @@ const program = new Command()
             const categories = await outpost.categories();
             knownCategories = new Set(categories.filter((c) => c.parent).map((c) => c.slug));
         } catch (e) {
-            console.warn();
+            console.warn(`Couldn’t read Outpost’s categories, so they won’t be checked up front (${(e as Error).message}).`);
         }
         if (o.defaultCategory && knownCategories.size > 0 && !knownCategories.has(o.defaultCategory)) {
             console.error(`--default-category "${o.defaultCategory}" isn’t an Outpost subcategory. Some that are: ${[...knownCategories].slice(0, 8).join(', ')}…`);
