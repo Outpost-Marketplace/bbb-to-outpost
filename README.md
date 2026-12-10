@@ -11,7 +11,7 @@ Move your listings from [BuiltByBit](https://builtbybit.com) to [Outpost](https:
 
 | | |
 | --- | --- |
-| Title, summary, description | Yes (the description is converted to Markdown) |
+| Title, summary, description | Yes. The description is converted to Markdown Outpost can show: BBCode is turned into the closest match, styling Outpost doesn't have (colours, sizes, fonts, alignment) is removed with the words kept, spoilers are shown open, and videos become a link |
 | Category | Yes, mapped to the closest Outpost category (you can override it) |
 | Price | Yes (Outpost prices are in USD, see below) |
 | Cover image and gallery | Yes (up to 10 gallery images) |
