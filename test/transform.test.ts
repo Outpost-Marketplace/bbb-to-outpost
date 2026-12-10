@@ -41,7 +41,7 @@ describe('toListing', () => {
             cover_url: 'https://cdn.builtbybit.com/cover.png',
             gallery_urls: ['https://cdn.builtbybit.com/1.png'],
         });
-        expect(listing?.description).toBe('## Features\n\n-   Claims\n-   **Trust** lists');
+        expect(listing?.description).toBe('## Features\n\n- Claims\n- **Trust** lists');
     });
 
     it('fails clearly when the category can’t be mapped, unless there is a default', () => {

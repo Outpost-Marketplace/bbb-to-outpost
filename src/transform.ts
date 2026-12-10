@@ -1,7 +1,7 @@
 // BuiltByBit listing → Outpost import payload.
 
-import TurndownService from 'turndown';
 import type { BbbResource } from './bbb.js';
+import { descriptionToMarkdown } from './description.js';
 
 export interface OutpostListing {
     name: string;
@@ -104,14 +104,9 @@ export function mapCategory(title: string | undefined, map: Record<string, strin
     return undefined;
 }
 
-const turndown = new TurndownService({ headingStyle: 'atx', bulletListMarker: '-', codeBlockStyle: 'fenced' });
-// BuiltByBit spoilers/embeds come through as divs; keep their text.
-turndown.remove(['script', 'style', 'iframe']);
-
+/** @deprecated kept for callers of the old helper; use descriptionToMarkdown. */
 export function htmlToMarkdown(html: string | undefined): string | null {
-    if (!html?.trim()) return null;
-    const md = turndown.turndown(html).replace(/\n{3,}/g, '\n\n').trim();
-    return md.length > 50000 ? md.slice(0, 49990).trimEnd() + '\n\n…' : md;
+    return descriptionToMarkdown({ html }).markdown;
 }
 
 /** Price in minor units. null when the listing's currency isn't USD (Outpost prices are USD). */
@@ -179,6 +174,9 @@ export function toListing(r: BbbResource, opts: { categoryMap: Record<string, st
         name = name.slice(0, 60).trimEnd();
     }
 
+    const description = descriptionToMarkdown(r.Description);
+    warnings.push(...description.warnings);
+
     const gallery = (r.carousel_image_urls ?? []).filter(Boolean);
     if (gallery.length > 10) warnings.push(`Only the first 10 of ${gallery.length} gallery images are imported.`);
 
@@ -189,7 +187,7 @@ export function toListing(r: BbbResource, opts: { categoryMap: Record<string, st
             tagline: clip(r.summary, 160),
             summary: clip(r.summary, 80),
             category,
-            description: htmlToMarkdown(r.Description?.html),
+            description: description.markdown,
             price_minor: minor,
             external_url: r.url,
             cover_url: fullImage(r.cover_image_url),
