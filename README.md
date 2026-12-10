@@ -2,6 +2,8 @@
 
 Move your listings from [BuiltByBit](https://builtbybit.com) to [Outpost](https://useoutpost.co.uk) in one command, on your own computer, with your own API keys.
 
+> **Easier way:** you can now import straight from the Outpost website, with nothing to install. Go to **Dashboard → Resources → Import from BuiltByBit**, paste your BuiltByBit API key, and pick the listings you want. Outpost uses the key for that import only and never saves it. This script still works if you'd rather run the import on your own machine.
+
 - **Your keys stay with you.** The script runs on your machine and talks to the two APIs directly. Nothing goes through anyone else.
 - **API only.** It reads your account and your listings through BuiltByBit's official API. It never scrapes pages.
 - **Nothing goes live by itself.** Listings land on Outpost as **drafts**. You check each one, upload the file and submit it for review.
